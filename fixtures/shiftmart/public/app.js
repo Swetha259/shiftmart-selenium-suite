@@ -74,12 +74,21 @@
     return { subtotal, discount, total: subtotal - discount, coupon: rate ? coupon : null };
   }
 
+  const CATEGORY_STYLES = {
+    Kitchen: { g1: '#0d9488', g2: '#2dd4bf', icon: '<path d="M195 110h90v80c0 13-11 24-24 24h-42c-13 0-24-11-24-24V110z" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="5" stroke-linejoin="round"/><path d="M285 125h14c11 0 20 9 20 20v8c0 11-9 20-20 20h-14" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' },
+    Office: { g1: '#6366f1', g2: '#818cf8', icon: '<rect x="175" y="95" width="130" height="85" rx="6" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="5"/><line x1="240" y1="180" x2="240" y2="200" stroke="rgba(255,255,255,0.5)" stroke-width="5" stroke-linecap="round"/><line x1="210" y1="200" x2="270" y2="200" stroke="rgba(255,255,255,0.5)" stroke-width="5" stroke-linecap="round"/>' },
+    Outdoor: { g1: '#f59e0b', g2: '#fbbf24', icon: '<path d="M165 220L240 110L315 220" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M195 220L252 148L310 220" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="320" cy="105" r="18" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="5"/>' },
+  };
+
+  function productThumb(product) {
+    const s = CATEGORY_STYLES[product.category] || { g1: '#64748b', g2: '#94a3b8', icon: '' };
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${s.g1}"/><stop offset="100%" stop-color="${s.g2}"/></linearGradient></defs><rect width="480" height="320" fill="url(#g)"/>${s.icon}</svg>`;
+    return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+  }
+
   function productImage(product) {
-    const svg =
-      `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320">` +
-      `<rect width="480" height="320" fill="#075056"/>` +
-      `<text x="240" y="170" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="30" text-anchor="middle">${esc(product.name)}</text>` +
-      `</svg>`;
+    const s = CATEGORY_STYLES[product.category] || { g1: '#64748b', g2: '#94a3b8', icon: '' };
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${s.g1}"/><stop offset="100%" stop-color="${s.g2}"/></linearGradient></defs><rect width="480" height="320" fill="url(#g)"/>${s.icon}<text x="240" y="280" fill="rgba(255,255,255,0.9)" font-family="Segoe UI,Arial,sans-serif" font-size="22" text-anchor="middle" font-weight="600">${esc(product.name)}</text></svg>`;
     return `data:image/svg+xml,${encodeURIComponent(svg)}`;
   }
 
@@ -95,7 +104,7 @@
       ? `<a href="account.html" id="user-greeting" data-testid="user-greeting">Hi, ${esc(user)}</a>`
       : `<a href="login.html" id="sign-in-link">Sign in</a>`;
     header.innerHTML = `
-      <a class="logo" href="index.html">ShiftMart</a>
+      <a class="logo" href="index.html"><svg class="logo-icon" viewBox="0 0 28 28" width="28" height="28" fill="none"><rect x="3" y="9" width="22" height="17" rx="3" fill="#0d9488"/><path d="M9 9V7a5 5 0 0110 0v2" stroke="#0d9488" stroke-width="2.5"/><path d="M10 18l4-4 4 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="14" y1="14" x2="14" y2="22" stroke="white" stroke-width="2" stroke-linecap="round"/></svg> ShiftMart</a>
       <nav class="main-nav" aria-label="Main">
         <a href="index.html">Shop</a>
         <div class="nav-categories" tabindex="0" aria-haspopup="true">
@@ -157,7 +166,10 @@
         .map(
           (p) => `
           <li class="product-card" data-testid="product-card" data-product-id="${p.id}">
-            <a class="product-link" href="product.html?id=${p.id}"><span class="product-name">${esc(p.name)}</span></a>
+            <a class="product-link" href="product.html?id=${p.id}">
+              <img class="product-thumb" src="${productThumb(p)}" alt="" width="480" height="320">
+              <span class="product-name">${esc(p.name)}</span>
+            </a>
             <span class="product-category">${esc(p.category)}</span>
             <span class="product-price">${money(p.price)}</span>
           </li>`,
