@@ -74,8 +74,8 @@
     return { subtotal, discount, total: subtotal - discount, coupon: rate ? coupon : null };
   }
 
-  function productThumb(product) { return `images/${product.id}.svg`; }
-  function productImage(product) { return `images/${product.id}.svg`; }
+  function productThumb(product) { return `images/${product.id}.png`; }
+  function productImage(product) { return `images/${product.id}.png`; }
 
   // -------------------------------------------------------------------------
   // Site chrome
