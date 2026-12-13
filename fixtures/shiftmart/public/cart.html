@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your cart | ShiftMart</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="cart">
+  <header id="site-header" class="site-header"></header>
+  <main>
+    <h1>Your cart</h1>
+    <table id="cart-table" class="data-table" hidden>
+      <thead>
+        <tr><th>Product</th><th>Price</th><th>Qty</th><th>Total</th><th><span class="visually-hidden">Actions</span></th></tr>
+      </thead>
+      <tbody id="cart-lines"></tbody>
+    </table>
+    <p id="empty-cart" hidden>Your cart is empty.</p>
+
+    <section id="cart-summary" class="summary" aria-label="Order summary" hidden>
+      <dl>
+        <dt>Subtotal</dt><dd id="subtotal">$0.00</dd>
+        <dt class="discount-row" hidden>Discount (SAVE10)</dt><dd id="discount" hidden>-$0.00</dd>
+        <dt>Total</dt><dd id="total">$0.00</dd>
+      </dl>
+      <form id="coupon-form" class="inline-form">
+        <label for="coupon">Coupon code</label>
+        <input id="coupon" name="coupon" autocomplete="off">
+        <button type="submit">Apply</button>
+      </form>
+      <p id="coupon-message" role="status"></p>
+      <a id="checkout-button" class="button" href="checkout.html">Proceed to checkout</a>
+    </section>
+  </main>
+  <footer id="site-footer" class="site-footer"></footer>
+  <script src="bugs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

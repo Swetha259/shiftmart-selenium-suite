@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secure payment</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="payment" class="frame-body">
+  <form id="payment-form" class="stack" novalidate>
+    <label for="card-number">Card number</label>
+    <input id="card-number" name="cardNumber" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456">
+    <label for="card-expiry">Expiry (MM/YY)</label>
+    <input id="card-expiry" name="cardExpiry" autocomplete="cc-exp" placeholder="MM/YY">
+    <label for="card-cvc">Security code</label>
+    <input id="card-cvc" name="cardCvc" inputmode="numeric" autocomplete="cc-csc" placeholder="123">
+    <button id="pay-button" type="button">Pay</button>
+    <p id="payment-status" role="status" hidden></p>
+  </form>
+  <script src="bugs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

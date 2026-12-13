@@ -1,0 +1,15 @@
+{
+  "name": "shiftmart-selenium-suite",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node fixtures/shiftmart/server.mjs",
+    "build": "node fixtures/shiftmart/build-static.mjs dist",
+    "golden": "node scripts/run-golden.mjs",
+    "golden:bugs": "node scripts/run-golden.mjs --all --concurrency 2 --record results",
+    "golden:constructs": "python scripts/count-golden-constructs.py"
+  }
+}

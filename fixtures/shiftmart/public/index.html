@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop | ShiftMart</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="home">
+  <header id="site-header" class="site-header"></header>
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Shop everyday essentials</h1>
+        <p>Kitchen, office and outdoor basics, shipped in 3-5 business days.</p>
+      </div>
+      <iframe id="promo-frame" name="promo-frame" src="promo.html" title="Promotions"></iframe>
+    </section>
+
+    <section class="toolbar" aria-label="Search and filter">
+      <form id="search-form" role="search">
+        <label for="search">Search products</label>
+        <input id="search" name="q" type="search" placeholder="Search products" autocomplete="off" data-testid="search-input">
+        <button type="submit" class="search-button">Search</button>
+      </form>
+      <div class="filter">
+        <label for="category-filter">Category</label>
+        <select id="category-filter" name="category" data-testid="category-filter">
+          <option value="all">All categories</option>
+          <option value="kitchen">Kitchen</option>
+          <option value="office">Office</option>
+          <option value="outdoor">Outdoor</option>
+        </select>
+      </div>
+    </section>
+
+    <p id="results-count" aria-live="polite"></p>
+    <p class="loading-indicator" hidden>Loading products…</p>
+    <ul id="product-grid" class="product-grid"></ul>
+    <p class="empty-state" data-testid="empty-state" hidden></p>
+  </main>
+  <footer id="site-footer" class="site-footer"></footer>
+  <script src="bugs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

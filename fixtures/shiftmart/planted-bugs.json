@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "activation": "Start fixtures/shiftmart/server.mjs with SHIFTMART_BUG=<id>, or several ids separated by commas.",
+  "suite": "fixtures/golden-python",
+  "bugs": [
+    {
+      "id": "M1",
+      "title": "Search misses product names with capital letters",
+      "description": "Search lower-cases the query but not the product names, so a search for \"mug\" drops \"Travel Mug\" and \"Mug set of 4\" and shows 2 results instead of 4.",
+      "affectedPage": "index.html",
+      "trap": "The source checks len(find_elements(...)) >= 3. The conversion must keep \"at least 3\" and must wait for the search to finish; reading the grid early sees the full 12-product list.",
+      "expectedCaughtBy": ["tests/test_search.py::test_search_returns_matching_products"]
+    },
+    {
+      "id": "M2",
+      "title": "Cart subtotal ignores the quantity of later lines",
+      "description": "Every cart line after the first is counted at quantity 1, so Desk lamp x1 plus Ceramic coffee mug x2 shows a subtotal of $52.98 instead of $65.97.",
+      "affectedPage": "cart.html, checkout.html",
+      "trap": "Exact text assertions on money values must stay exact.",
+      "expectedCaughtBy": [
+        "tests/test_cart.py::test_cart_subtotal_reflects_quantities",
+        "tests/test_cart.py::test_coupon_reduces_total",
+        "tests/test_checkout.py::test_checkout_places_order"
+      ]
+    },
+    {
+      "id": "M3",
+      "title": "Wrong-password message is never shown",
+      "description": "A rejected sign-in sets the error text but leaves the message hidden.",
+      "affectedPage": "login.html",
+      "trap": "Selenium .text returns rendered text only. textContent() reads the hidden message and passes; the conversion must assert visibility and visible text.",
+      "expectedCaughtBy": [
+        "tests/test_login.py::test_login_rejects_invalid_credentials[wrong-password]",
+        "tests/test_login.py::test_login_rejects_invalid_credentials[unknown-user]"
+      ]
+    },
+    {
+      "id": "M4",
+      "title": "Sign-in lands on the home page",
+      "description": "A successful sign-in redirects to index.html instead of account.html. The header greeting still appears.",
+      "affectedPage": "login.html",
+      "trap": "The url_contains wait is the only check that sees this. A conversion that deletes every wait passes.",
+      "expectedCaughtBy": ["tests/test_login.py::test_login_redirects_to_account"]
+    },
+    {
+      "id": "M5",
+      "title": "Confirming removal keeps the item",
+      "description": "The remove dialog works backwards: accepting keeps the line, cancelling removes it.",
+      "affectedPage": "cart.html",
+      "trap": "The dialog handler must accept the dialog, and the invisibility wait must become an assertion.",
+      "expectedCaughtBy": ["tests/test_cart.py::test_remove_item_after_confirming"]
+    },
+    {
+      "id": "M6",
+      "title": "Kitchen filter shows the Office range",
+      "description": "Choosing Kitchen in the category dropdown shows the 4 Office products.",
+      "affectedPage": "index.html",
+      "trap": "Select by visible text, and check every card, not only the count.",
+      "expectedCaughtBy": ["tests/test_search.py::test_filter_by_category[kitchen]"]
+    },
+    {
+      "id": "M7",
+      "title": "Payment form accepts an expired card",
+      "description": "The expiry check inside the payment iframe is skipped, so 01/20 is approved.",
+      "affectedPage": "checkout.html (payment.html iframe)",
+      "trap": "Steps inside the payment iframe must stay scoped to the frame.",
+      "expectedCaughtBy": ["tests/test_checkout.py::test_checkout_rejects_expired_card"]
+    },
+    {
+      "id": "M8",
+      "title": "Help Center answers do not open",
+      "description": "Clicking a question sets aria-expanded to true but the answer stays hidden.",
+      "affectedPage": "help.html (opened in a new window)",
+      "trap": "The answer text is in the page while hidden; only a visible-text check in the new window catches it.",
+      "expectedCaughtBy": ["tests/test_help_center.py::test_help_center_answers_shipping_question"]
+    }
+  ]
+}
