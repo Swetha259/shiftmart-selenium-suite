@@ -5,7 +5,7 @@ BASE_URL = os.environ.get("SHIFTMART_URL", "http://127.0.0.1:4173").rstrip("/")
 TIMEOUT = 10
 
 HOME_TITLE = "Shop | ShiftMart"
-VALID_USER = ("demo", "shiftmart123")
+VALID_USER = ("swetha", "shiftmart123")
 PROMO_CODE = "SAVE10"
 
 # Desk lamp x1 ($39.99), then Ceramic coffee mug x2 ($25.98).

@@ -11,13 +11,13 @@ def test_login_redirects_to_account(driver):
     login = LoginPage(driver).open()
     login.login(*VALID_USER)
     WebDriverWait(driver, TIMEOUT).until(EC.url_contains("/account.html"))
-    assert login.greeting_text() == "Hi, demo"
+    assert login.greeting_text() == "Hi, swetha"
 
 
 @pytest.mark.parametrize(
     "username, password, message",
     [
-        ("demo", "wrong-password", "Invalid username or password."),
+        ("swetha", "wrong-password", "Invalid username or password."),
         ("nobody", "shiftmart123", "Invalid username or password."),
         ("", "", "Enter your username and password."),
     ],

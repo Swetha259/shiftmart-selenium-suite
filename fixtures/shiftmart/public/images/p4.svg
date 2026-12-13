@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0d9488"/><stop offset="100%" stop-color="#2dd4bf"/></linearGradient></defs>
+<rect width="480" height="320" fill="url(#bg)"/>
+
+  <ellipse cx="240" cy="255" rx="130" ry="12" fill="rgba(0,0,0,0.1)"/>
+  <g opacity="0.6">
+    <rect x="120" y="130" width="65" height="95" rx="8" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.5)" stroke-width="2.5"/>
+    <path d="M185 150c16 0 24 14 24 24s-8 24-24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <g opacity="0.7">
+    <rect x="180" y="115" width="65" height="95" rx="8" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.55)" stroke-width="2.5"/>
+    <path d="M245 135c16 0 24 14 24 24s-8 24-24 24" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <g opacity="0.8">
+    <rect x="240" y="125" width="65" height="95" rx="8" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.6)" stroke-width="2.5"/>
+    <path d="M305 145c16 0 24 14 24 24s-8 24-24 24" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <g opacity="1">
+    <rect x="300" y="135" width="65" height="95" rx="8" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.7)" stroke-width="3"/>
+    <path d="M365 155c16 0 24 14 24 24s-8 24-24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+</svg>
